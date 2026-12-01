@@ -171,6 +171,30 @@ right, `:---:` centred. The pipes do not have to line up.
 
 ---
 
+## Math
+
+One dollar on each side puts a formula in the line; two put it on a line of its
+own. What goes inside is LaTeX notation.
+
+````markdown
+The root of $x^2 = 2$ is $\sqrt{2}$.
+
+$$
+\int_0^1 x^2 \, dx = \frac{1}{3}
+$$
+````
+
+The root of $x^2 = 2$ is $\sqrt{2}$.
+
+$$
+\int_0^1 x^2 \, dx = \frac{1}{3}
+$$
+
+A block fenced as `math` does the same as two dollars. The dollars have to touch
+the formula, so $5 and $6 stay prices. To be sure of one, write `\$`.
+
+---
+
 ## Breaks
 
 A blank line starts a new paragraph. Three dashes on their own line draw a rule.

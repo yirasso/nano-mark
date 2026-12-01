@@ -79,6 +79,15 @@ out — reload from disk, or keep yours — rather than choosing for you.
 A file that arrived with CRLF line endings leaves with CRLF, so a note kept in a
 git repository does not turn into a whole-file diff the first time you touch it.
 
+## Math, the way GitHub takes it
+
+`$x^2$` in a line, `$$…$$` or a ` ```math ` fence on its own, written in LaTeX
+notation and drawn by MathJax in the rendered view. It works offline like
+everything else, and it is only loaded for a page that has a formula. One that
+does not parse shows its source and the reason.
+
+![Formulas in the rendered view](docs/images/math.png)
+
 ## Search that reads inside the files
 
 One bar, three kinds of result at once: file names, folder names, and the text
@@ -218,6 +227,7 @@ taken, and falls back to the normal location if the folder cannot be written.
 | Editor | CodeMirror 6 | incremental parsing, and a tag system worth re-tagging |
 | Rendering | marked + DOMPurify + `github-markdown-css` | GitHub's own stylesheet |
 | Highlighting | `highlight.js/lib/common`, loaded on first preview | a session that never leaves the editor never pays for it |
+| Math | MathJax 4, SVG output, loaded on the first formula | what GitHub uses, and no web fonts to ship |
 | Watching | chokidar | |
 | Tests | Vitest, jsdom where a DOM is needed | |
 | Packaging | electron-builder | NSIS + portable |
@@ -274,6 +284,12 @@ mark — `#`, `-`, `**`, backticks, brackets, `>` — under one
 and the mark rules come last in the highlight style: a `**` inside a
 `StrongEmphasis` carries both tags, and the later rule wins.
 
+**Math is drawn after the sanitizer, so it has its own.** MathJax needs inline
+styles and SVG, which DOMPurify strips from rendered markdown on purpose. So
+`renderMarkdown` leaves the TeX as text in a placeholder, and what MathJax draws
+goes through a second allowlist: shapes and text, with no attribute that can
+name a URL. TeX is not harmless on its own: `\mmlToken` sets `href` and `style`.
+
 **The renderer is never trusted.** It has no `fs`, no Node, and no way to reach
 one. Rendered HTML goes through DOMPurify, links open through the shell against
 a protocol allowlist instead of navigating the window, and `will-navigate` and
@@ -286,7 +302,7 @@ npm test
 npm run typecheck
 ```
 
-147 tests, weighted towards the places where being wrong is expensive rather
+196 tests, weighted towards the places where being wrong is expensive rather
 than towards coverage: path traversal and symlink escapes, the worktree boundary
 moving when the worktree changes, CRLF survival across a move, a folder refusing
 to be dragged inside itself, a batch carrying on past the one entry that could
@@ -305,6 +321,8 @@ as a slightly-wrong-looking view.
 - **The source view does not soft-wrap**, because GitHub's does not: long lines
   scroll sideways. Adding `EditorView.lineWrapping` back to the extension list
   in `Editor.tsx` is a one-line change.
+- Math covers the common LaTeX packages. `\ce` (chemistry), `\href` and the
+  commands that set styles or classes are not there.
 - Only `.md`, `.markdown`, `.mdown` and `.mkd` appear in the tree.
 - Packaging is wired for Windows. The macOS and Linux targets are configured but
   have not been built or tested.

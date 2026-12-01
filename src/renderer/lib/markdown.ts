@@ -1,7 +1,9 @@
 import { marked } from 'marked'
 import DOMPurify from 'dompurify'
+import { mathExtension } from './math'
 
 marked.setOptions({ gfm: true, breaks: false })
+marked.use(mathExtension)
 
 // Anything that leaves the sanitizer as a link gets pushed through the main
 // process instead of navigating this window.

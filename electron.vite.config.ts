@@ -60,6 +60,9 @@ export default defineConfig({
   renderer: {
     root: resolve('src/renderer'),
     plugins: [react(), cspPlugin()],
+    // Prebundling would hand the dev server a second copy of the font class, and
+    // the glyph files read on demand would register with the wrong one.
+    optimizeDeps: { exclude: ['@mathjax/src', '@mathjax/mathjax-newcm-font'] },
     build: {
       minify: 'esbuild',
       chunkSizeWarningLimit: 800,

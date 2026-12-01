@@ -29,6 +29,8 @@ describe('the built-in markdown guide', () => {
     ['blockquotes', /<blockquote>/],
     ['tables', /<table>/],
     ['links', /<a href="https:\/\/example\.com"/],
+    ['inline math', /<span class="math-inline">x\^2 = 2<\/span>/],
+    ['display math', /<div class="math-display">[^<]*int_0\^1/],
     ['horizontal rules', /<hr\s*\/?>/],
     ['raw HTML passthrough', /<kbd>/]
   ]

@@ -27,6 +27,44 @@
 }
 
 /*
+ * Math. MathJax draws in `currentColor`, so both themes come for free; the
+ * rest is the part of its own stylesheet that the packages we load can reach.
+ */
+.markdown-body .math-display {
+  display: block;
+  margin: 0 0 16px;
+  padding: 4px 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  text-align: center;
+}
+
+.markdown-body [data-math='done'] {
+  white-space: nowrap;
+}
+
+.markdown-body [data-math='done'] svg {
+  overflow: visible;
+}
+
+.markdown-body [data-math] [data-line],
+.markdown-body [data-math] [data-frame] {
+  stroke-width: 70px;
+  fill: none;
+}
+
+.markdown-body [data-math='error'] {
+  color: var(--gh-markup-deleted-text);
+  font-family: var(--gh-mono);
+  font-size: 85%;
+}
+
+.markdown-body .math-display[data-math='error'] {
+  white-space: pre-wrap;
+  text-align: left;
+}
+
+/*
  * Fenced code, coloured with the same Primer tokens the editor uses. The class
  * groupings are highlight.js's official GitHub themes, which annotate each rule
  * with the prettylights token it stands for.
